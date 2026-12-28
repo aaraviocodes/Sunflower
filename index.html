@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10162d">
+  <meta name="description" content="A tiny animated sunflower garden made for Riya. Visit by day or by night.">
+  <title>Riya's Sunflower Garden</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="day">
+  <main class="page-shell">
+    <header class="page-header">
+      <div class="tiny-label"><span class="tiny-sun" aria-hidden="true">✦</span> A LITTLE WORLD OF ITS OWN</div>
+      <h1>Riya<span>'s</span> <em>Sunflower Garden</em></h1>
+      <p class="intro">A place where every flower knows where to turn.</p>
+    </header>
+
+    <section class="garden-card" aria-label="Interactive sunflower garden">
+      <div class="scene-topline">
+        <div class="glass-label"><span class="status-dot" aria-hidden="true"></span><span id="sceneStatus">THE GARDEN IS AWAKE</span></div>
+        <div class="scene-coordinates">NO. 01 <span>•</span> RIYA'S LITTLE CORNER</div>
+      </div>
+
+      <div class="scene-wrap">
+        <svg id="gardenScene" class="garden-scene" viewBox="0 0 1000 600" role="img" aria-labelledby="sceneTitle sceneDescription" xmlns="http://www.w3.org/2000/svg">
+          <title id="sceneTitle">Riya's animated sunflower garden</title>
+          <desc id="sceneDescription">Two golden sunflowers grow inside a glass dome. In the day they lean toward the sun. At night they turn toward one another and glow around a little heart.</desc>
+          <defs>
+            <linearGradient id="skyDay" x1="0" y1="0" x2="0.15" y2="1">
+              <stop offset="0" stop-color="#7fc8d5"/>
+              <stop offset="0.55" stop-color="#c3e7d8"/>
+              <stop offset="1" stop-color="#f4d6a0"/>
+            </linearGradient>
+            <linearGradient id="skyNight" x1="0" y1="0" x2="0.8" y2="1">
+              <stop offset="0" stop-color="#090f29"/>
+              <stop offset="0.58" stop-color="#171d42"/>
+              <stop offset="1" stop-color="#30284c"/>
+            </linearGradient>
+            <linearGradient id="groundDay" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#709b64"/>
+              <stop offset="1" stop-color="#294d48"/>
+            </linearGradient>
+            <linearGradient id="groundNight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#294c51"/>
+              <stop offset="1" stop-color="#101f35"/>
+            </linearGradient>
+            <radialGradient id="sunGlow">
+              <stop offset="0" stop-color="#fff5c2" stop-opacity="1"/>
+              <stop offset="0.25" stop-color="#ffe59b" stop-opacity=".82"/>
+              <stop offset="1" stop-color="#ffe59b" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="nightGlow">
+              <stop offset="0" stop-color="#ffdc82" stop-opacity=".78"/>
+              <stop offset=".45" stop-color="#e99d43" stop-opacity=".25"/>
+              <stop offset="1" stop-color="#e99d43" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="petalGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff07c"/>
+              <stop offset=".42" stop-color="#ffc12f"/>
+              <stop offset="1" stop-color="#e77c18"/>
+            </linearGradient>
+            <linearGradient id="petalLight" x1="0" y1="0" x2="0.8" y2="1">
+              <stop offset="0" stop-color="#ffe981"/>
+              <stop offset="1" stop-color="#f59a20"/>
+            </linearGradient>
+            <radialGradient id="seedCenter" cx="42%" cy="35%">
+              <stop offset="0" stop-color="#86532d"/>
+              <stop offset=".65" stop-color="#58351f"/>
+              <stop offset="1" stop-color="#30251f"/>
+            </radialGradient>
+            <linearGradient id="stemGreen" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#246b53"/>
+              <stop offset=".5" stop-color="#55a66c"/>
+              <stop offset="1" stop-color="#1e594a"/>
+            </linearGradient>
+            <linearGradient id="leafGreen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#70ba76"/>
+              <stop offset="1" stop-color="#17624f"/>
+            </linearGradient>
+            <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="12" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="smallGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <clipPath id="domeClip">
+              <path d="M500 34C278 34 112 202 112 408V502Q112 548 158 548H842Q888 548 888 502V408C888 202 722 34 500 34Z"/>
+            </clipPath>
+          </defs>
+
+          <rect width="1000" height="600" rx="28" fill="#131a32"/>
+          <g clip-path="url(#domeClip)">
+            <rect class="day-sky" x="100" y="25" width="800" height="540" fill="url(#skyDay)"/>
+            <rect class="night-sky" x="100" y="25" width="800" height="540" fill="url(#skyNight)"/>
+
+            <g class="day-elements">
+              <circle cx="812" cy="135" r="112" fill="url(#sunGlow)" opacity=".9"/>
+              <circle cx="812" cy="135" r="43" fill="#ffe7a0"/>
+              <circle cx="812" cy="135" r="34" fill="#fff3c6" opacity=".7"/>
+              <g stroke="#ffe7a0" stroke-width="5" stroke-linecap="round" opacity=".8">
+                <path d="M812 72V59M812 211V198M749 135H736M888 135H875M768 91L758 81M866 189L856 179M856 91L866 81M758 189L768 179"/>
+              </g>
+              <g class="cloud cloud-one" fill="#fff9e9" opacity=".76">
+                <ellipse cx="260" cy="142" rx="55" ry="17"/><circle cx="240" cy="130" r="23"/><circle cx="270" cy="122" r="30"/><circle cx="299" cy="138" r="20"/>
+              </g>
+              <g class="cloud cloud-two" fill="#fff9e9" opacity=".58">
+                <ellipse cx="585" cy="215" rx="48" ry="13"/><circle cx="566" cy="205" r="17"/><circle cx="590" cy="198" r="23"/><circle cx="615" cy="212" r="15"/>
+              </g>
+            </g>
+
+            <g class="night-elements">
+              <circle cx="812" cy="132" r="104" fill="url(#sunGlow)" opacity=".12"/>
+              <path d="M831 86A48 48 0 1 0 870 157A39 39 0 0 1 831 86Z" fill="#f6dca2"/>
+              <path d="M829 93A41 41 0 0 0 859 157" fill="none" stroke="#fff0bf" stroke-width="2" opacity=".5"/>
+              <g id="stars" fill="#ffe6a6"></g>
+              <g class="constellation" fill="none" stroke="#c4c8f4" stroke-width="1.2" opacity=".23">
+                <path d="M250 175L286 206L323 178L360 220"/><path d="M680 116L718 145L751 119"/>
+              </g>
+            </g>
+
+            <path d="M95 425Q265 380 390 428T650 421T905 420V570H95Z" class="back-hill" fill="#668e72" opacity=".46"/>
+            <path d="M100 467Q265 416 420 466T710 454T900 462V570H100Z" class="front-hill" fill="#47745d" opacity=".6"/>
+            <rect class="day-ground" x="100" y="495" width="800" height="80" fill="url(#groundDay)"/>
+            <rect class="night-ground" x="100" y="495" width="800" height="80" fill="url(#groundNight)"/>
+            <path d="M105 500Q260 482 400 500T700 497T895 499" fill="none" stroke="#b3cf8e" stroke-width="3" opacity=".45"/>
+            <path d="M140 533Q310 521 500 534T860 529" fill="none" stroke="#c6dca1" stroke-width="1.5" opacity=".2"/>
+
+            <ellipse class="night-ambient" cx="500" cy="365" rx="335" ry="225" fill="url(#nightGlow)" opacity="0"/>
+            <ellipse class="night-floor-glow" cx="500" cy="474" rx="280" ry="105" fill="url(#nightGlow)" opacity="0"/>
+            <ellipse class="day-floor-glow" cx="500" cy="485" rx="270" ry="60" fill="#fff0a8" opacity=".14" filter="url(#softGlow)"/>
+
+            <g id="gardenPlants"></g>
+
+            <g class="heart-wrap" transform="translate(500 355)">
+              <circle class="heart-halo" r="72" fill="url(#nightGlow)" opacity="0"/>
+              <path class="heart-shape" d="M0 22C-12 10-39-8-39-28C-39-52-9-57 0-35C9-57 39-52 39-28C39-8 12 10 0 22Z" fill="none" stroke="#fff0bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-23-30Q-20-44-7-43" class="heart-shine" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+            </g>
+
+            <g class="grass tufts" fill="#76a76a" opacity=".8">
+              <path d="M205 505q-17-27-9-43q15 18 13 42q5-30 22-38q-2 27-20 43Z"/>
+              <path d="M790 505q-10-24 2-43q9 20 2 43q12-28 28-29q-8 23-28 33Z"/>
+              <path d="M475 525q-10-20 0-34q9 17 3 34q12-20 25-19q-8 19-25 24Z"/>
+              <path d="M550 525q8-20 0-34q-10 17-4 34q-12-20-25-19q8 19 25 24Z"/>
+            </g>
+            <g class="fireflies" fill="#ffe29a" filter="url(#smallGlow)" opacity="0">
+              <circle cx="210" cy="370" r="3"/><circle cx="780" cy="345" r="2.5"/><circle cx="285" cy="280" r="2"/><circle cx="720" cy="250" r="2.5"/><circle cx="500" cy="250" r="2"/><circle cx="690" cy="430" r="2"/><circle cx="310" cy="430" r="2.5"/>
+            </g>
+            <g id="waterFX"></g>
+          </g>
+
+          <path class="dome-outline" d="M500 34C278 34 112 202 112 408V502Q112 548 158 548H842Q888 548 888 502V408C888 202 722 34 500 34Z" fill="none" stroke="#d9e7eb" stroke-width="2.4" opacity=".56"/>
+          <path d="M221 226C261 127 349 73 454 60" class="glass-shine" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".2"/>
+          <path d="M777 260Q820 324 813 400" class="glass-shine" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".14"/>
+          <path d="M165 492Q177 518 212 524" fill="none" stroke="#fff" stroke-width="2" opacity=".12"/>
+          <path d="M788 525Q823 519 837 492" fill="none" stroke="#fff" stroke-width="2" opacity=".12"/>
+          <g transform="translate(500 562)">
+            <rect x="-67" y="-15" width="134" height="29" rx="14.5" fill="#141c35" opacity=".68" stroke="#cbd8e4" stroke-opacity=".2"/>
+            <text x="0" y="4" text-anchor="middle" fill="#d7dfed" font-size="12" letter-spacing="4" font-family="Georgia,serif" opacity=".8">RIYA</text>
+          </g>
+        </svg>
+        <div class="scene-caption" aria-hidden="true"><span id="captionLeft">Every little thing is growing.</span><span class="caption-sparkle">✦</span><span id="captionRight">Take a moment to stay.</span></div>
+      </div>
+
+      <div class="garden-controls">
+        <div class="mode-control" role="group" aria-label="Choose garden mode">
+          <button class="mode-button active" id="dayButton" type="button" aria-pressed="true"><span class="mode-icon" aria-hidden="true">☼</span> Day</button>
+          <button class="mode-button" id="nightButton" type="button" aria-pressed="false"><span class="mode-icon" aria-hidden="true">☾</span> Night</button>
+        </div>
+        <div class="action-controls">
+          <button class="utility-button" id="breezeButton" type="button" aria-pressed="false"><span aria-hidden="true">〰</span><span>Breeze off</span></button>
+          <button class="water-button" id="waterButton" type="button"><span aria-hidden="true">♡</span> Water the garden</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="garden-note" aria-live="polite">
+      <div class="note-icon" id="noteIcon" aria-hidden="true">🌻</div>
+      <div class="note-copy">
+        <p class="note-kicker" id="noteKicker">A NOTE FROM THE GARDEN</p>
+        <p class="note-message" id="noteMessage">The sunflowers are stretching toward the sunlight. Tap either bloom to say hello.</p>
+      </div>
+      <div class="note-side" id="noteSide">GROWING WITH LOVE <span>✦</span></div>
+    </section>
+
+    <footer class="page-footer"><span>MADE OF SUNSHINE & A LITTLE MAGIC</span><span>FOR RIYA, ALWAYS <b>♡</b></span></footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
