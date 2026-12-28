@@ -49,7 +49,7 @@
     right: 'Even the dark can be golden.',
     kicker: 'A LITTLE NIGHT-TIME MAGIC',
     message: 'The sun has gone to sleep, so the sunflowers have turned toward each other. Their light is enough.',
-    icon: '♡', side: 'GLOWING FOR RIYA'
+    icon: '♡', side: 'GLOWING'
   };
 
   function svgElement(tag, attributes = {}) {
